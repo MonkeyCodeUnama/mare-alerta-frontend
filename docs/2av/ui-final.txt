@@ -1,0 +1,13 @@
+Chrome 158.0.8127.88 | 2026-11-28T22:12:03.073Z | http://127.0.0.1:4321 → http://127.0.0.1:8080
+UI-01/inválido APROVADO | senha de 7 caracteres barrada pela validação nativa, sem POST
+UI-01/válido APROVADO | CAMPINA e MERCADO, POST 201, painel aberto
+UI-02/inválido APROVADO | POST 401, erro visível e sessão ausente
+UI-02/válido APROVADO | POST 200, sessão ativa e painel aberto
+UI-03 APROVADO | GET 200, PATCH 200/200, progresso 0/5 → 1/5 → 0/5
+UI-04 APROVADO | título ausente e fim anterior ao início recusados sem POST; POST 201, lista e busca 200 para OC-22-1
+UI-05/telemetria APROVADO | GET 200, 13 pontos, amostra 19:00 · -0,33 m · 0,0 mm/h
+UI-05/risco APROVADO | GET 200, CAMPINA, BAIXO, Operação segura neste turno, maré 2,08 m
+UI-06 HTTP: sessão comum 200, rota admin 401
+UI-06 APROVADO | perfil comum recebeu 401 na API admin; anônimo foi redirecionado para /entrar
+UI-REDE APROVADO | falha simulada no transporte, aviso visível e sessão ausente
+Exit code: 0

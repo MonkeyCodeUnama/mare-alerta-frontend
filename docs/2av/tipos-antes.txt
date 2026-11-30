@@ -1,0 +1,2 @@
+src/shared/api/client.ts(31,15): error TS2339: Property 'env' does not exist on type 'ImportMeta'.
+Exit code: 1
