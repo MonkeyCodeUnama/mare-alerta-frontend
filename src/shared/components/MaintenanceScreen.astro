@@ -1,0 +1,247 @@
+---
+import { Icon } from 'astro-icon/components';
+import '../styles/global.css';
+import { getMaintenanceContactEmail } from '../config/maintenance';
+
+interface Props {
+  locale?: 'pt-br' | 'en';
+}
+
+const { locale = 'pt-br' } = Astro.props;
+const isEn = locale === 'en';
+const contactEmail = getMaintenanceContactEmail();
+
+const copy = isEn
+  ? {
+      htmlLang: 'en',
+      title: 'Maintenance — Maré Alerta',
+      description: 'Maré Alerta is temporarily under maintenance.',
+      badge: 'Scheduled maintenance',
+      heading: 'We are updating our servers.',
+      lead: 'The Maré Alerta platform is temporarily offline while we apply improvements to the backend. No user data or monitoring history is affected.',
+      statusLabel: 'Status',
+      statusValue: 'Backend updates in progress',
+      evaluatorTitle: 'Are you a professor or evaluator?',
+      evaluatorBody:
+        'If you are a professor or project evaluator and need access or a live demonstration during this maintenance window, please send a message to the email below:',
+      emailAction: 'Send email',
+      copyLabel: 'Copy email',
+      copiedLabel: 'Copied!',
+      footer: 'Maré Alerta · Belém/PA',
+      themeAria: 'Toggle light and dark theme',
+    }
+  : {
+      htmlLang: 'pt-BR',
+      title: 'Em manutenção — Maré Alerta',
+      description: 'O Maré Alerta está temporariamente em manutenção para melhorias no servidor.',
+      badge: 'Manutenção em andamento',
+      heading: 'Estamos atualizando nossos servidores.',
+      lead: 'A plataforma Maré Alerta está temporariamente indisponível enquanto realizamos alterações e melhorias no backend. Nenhuma funcionalidade visual ou dado salvo foi perdido.',
+      statusLabel: 'Situação',
+      statusValue: 'Atualizações no backend em curso',
+      evaluatorTitle: 'É professor ou avaliador?',
+      evaluatorBody:
+        'Se você é algum professor ou avaliador e precisa acessar o sistema ou tirar dúvidas durante este período de manutenção, envie uma mensagem para o meu e-mail:',
+      emailAction: 'Enviar e-mail',
+      copyLabel: 'Copiar e-mail',
+      copiedLabel: 'Copiado!',
+      footer: 'Maré Alerta · Belém/PA',
+      themeAria: 'Alternar modo claro e escuro',
+    };
+---
+
+<!doctype html>
+<html lang={copy.htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={copy.description} />
+    <meta id="maint-meta-theme-color" name="theme-color" content="#f4f6f9" />
+    <title>{copy.title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Shippori+Mincho:wght@500;600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Shippori+Mincho:wght@500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <script is:inline>
+      (function () {
+        var getSystemDark = function () {
+          return Boolean(
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+          );
+        };
+        try {
+          var qTheme = new URLSearchParams(window.location.search).get('theme');
+          var stored = localStorage.getItem('mare-alerta-theme');
+          var theme =
+            qTheme === 'dark' || qTheme === 'light'
+              ? qTheme
+              : stored === 'dark' || stored === 'light'
+                ? stored
+                : getSystemDark()
+                  ? 'dark'
+                  : 'light';
+          if (qTheme === 'dark' || qTheme === 'light') {
+            localStorage.setItem('mare-alerta-theme', theme);
+          }
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.getElementById('maint-meta-theme-color');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#121820' : '#f4f6f9');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', getSystemDark() ? 'dark' : 'light');
+        }
+      })();
+    </script>
+    <style is:inline>
+      .maint-dot-canvas {
+        background-color: var(--color-canvas);
+        background-image: radial-gradient(
+          color-mix(in oklab, var(--color-text-primary) 12%, transparent) 1.25px,
+          transparent 1.25px
+        );
+        background-size: 22px 22px;
+      }
+      :root[data-theme="dark"] .maint-dot-canvas {
+        background-image: radial-gradient(
+          color-mix(in oklab, #ffffff 10%, transparent) 1.25px,
+          transparent 1.25px
+        );
+      }
+      .maint-icon-moon { display: block; }
+      .maint-icon-sun { display: none; }
+      :root[data-theme="dark"] .maint-icon-moon { display: none; }
+      :root[data-theme="dark"] .maint-icon-sun { display: block; }
+    </style>
+  </head>
+  <body class="maint-dot-canvas min-h-dvh flex flex-col justify-between text-[var(--color-text-primary)] antialiased">
+    <header class="w-full max-w-[820px] mx-auto px-5 pt-6 sm:px-8 flex items-center justify-between">
+      <div class="font-brand-jp text-xs sm:text-[13px] font-semibold tracking-[0.08em] uppercase text-[var(--color-text-primary)]">
+        MARÉ <span class="brand-alerta-flow">ALERTA</span>
+      </div>
+
+      <button
+        id="maint-theme-toggle"
+        type="button"
+        aria-label={copy.themeAria}
+        class="w-9 h-9 rounded-full border border-[var(--color-border-editorial)] bg-[var(--color-surface)] text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] inline-flex items-center justify-center transition-colors cursor-pointer"
+      >
+        <Icon name="lucide:moon" class="maint-icon-moon w-4 h-4" />
+        <Icon name="lucide:sun" class="maint-icon-sun w-4 h-4" />
+      </button>
+    </header>
+
+    <main class="w-full max-w-[640px] mx-auto px-5 py-10 sm:px-8">
+      <article class="rounded-2xl border border-[var(--color-border-editorial)] bg-[var(--color-surface)] p-6 sm:p-9 shadow-[0_18px_45px_-24px_rgba(8,22,44,0.22)] space-y-6">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <span class="inline-flex items-center gap-2 rounded-full border border-[var(--color-risk-medium-border)] bg-[var(--color-risk-medium-bg)] px-3 py-1 text-xs font-medium text-[var(--color-risk-medium-text)]">
+            <Icon name="lucide:wrench" class="w-3.5 h-3.5" />
+            <span>{copy.badge}</span>
+          </span>
+
+          <span class="font-mono-data text-[11px] uppercase tracking-wider text-[var(--color-text-muted)]">
+            {copy.statusLabel}: {copy.statusValue}
+          </span>
+        </div>
+
+        <div class="space-y-3">
+          <h1 class="font-editorial text-3xl sm:text-[36px] leading-[1.15] tracking-tight font-medium text-[var(--color-text-primary)]">
+            {copy.heading}
+          </h1>
+          <p class="text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
+            {copy.lead}
+          </p>
+        </div>
+
+        <section
+          aria-labelledby="evaluator-notice-title"
+          class="rounded-xl border border-[var(--color-border-editorial)] bg-[var(--color-surface-subtle)] p-4 sm:p-5 space-y-3"
+        >
+          <div class="flex items-center gap-2 text-sm font-semibold text-[var(--color-text-primary)]">
+            <Icon name="lucide:graduation-cap" class="w-4 h-4 text-[var(--color-brand-primary)] shrink-0" />
+            <h2 id="evaluator-notice-title">{copy.evaluatorTitle}</h2>
+          </div>
+
+          <p class="text-sm leading-relaxed text-[var(--color-text-secondary)]">
+            {copy.evaluatorBody}
+          </p>
+
+          {contactEmail && (
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <a
+                href={`mailto:${contactEmail}`}
+                class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-brand-primary)] px-3.5 py-2 text-xs sm:text-sm font-medium text-white hover:opacity-90 transition-opacity"
+              >
+                <Icon name="lucide:mail" class="w-4 h-4 shrink-0" />
+                <span>{contactEmail}</span>
+              </a>
+
+              <button
+                id="maint-copy-email"
+                type="button"
+                data-email={contactEmail}
+                data-copy-label={copy.copyLabel}
+                data-copied-label={copy.copiedLabel}
+                class="inline-flex items-center gap-1.5 rounded-lg border border-[var(--color-border-editorial)] bg-[var(--color-surface)] px-3 py-2 text-xs font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors cursor-pointer"
+              >
+                <Icon name="lucide:copy" class="w-3.5 h-3.5 shrink-0" />
+                <span id="maint-copy-label">{copy.copyLabel}</span>
+              </button>
+            </div>
+          )}
+        </section>
+      </article>
+    </main>
+
+    <footer class="w-full max-w-[820px] mx-auto px-5 pb-6 sm:px-8 text-xs text-[var(--color-text-muted)] flex items-center justify-between">
+      <span>{copy.footer}</span>
+      <span class="font-mono-data">HTTP 503</span>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var toggleBtn = document.getElementById('maint-theme-toggle');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', function () {
+            var current = document.documentElement.getAttribute('data-theme') || 'light';
+            var next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try {
+              localStorage.setItem('mare-alerta-theme', next);
+            } catch (e) {}
+            var meta = document.getElementById('maint-meta-theme-color');
+            if (meta) meta.setAttribute('content', next === 'dark' ? '#121820' : '#f4f6f9');
+          });
+        }
+
+        var copyBtn = document.getElementById('maint-copy-email');
+        var copyLabel = document.getElementById('maint-copy-label');
+        if (copyBtn && copyLabel) {
+          copyBtn.addEventListener('click', function () {
+            var email = copyBtn.getAttribute('data-email') || '';
+            var defaultText = copyBtn.getAttribute('data-copy-label') || 'Copiar e-mail';
+            var copiedText = copyBtn.getAttribute('data-copied-label') || 'Copiado!';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(email).then(function () {
+                copyLabel.textContent = copiedText;
+                setTimeout(function () {
+                  copyLabel.textContent = defaultText;
+                }, 2000);
+              }).catch(function () {});
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

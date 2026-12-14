@@ -1,6 +1,8 @@
 ---
 import '../../shared/styles/global.css';
 import '../../shared/styles/water-pill.css';
+import MaintenanceScreen from '../../shared/components/MaintenanceScreen.astro';
+import { isMaintenanceMode } from '../../shared/config/maintenance';
 import { landingCopy, type LandingLocale } from '../../shared/i18n/landing';
 
 interface Props {
@@ -8,6 +10,7 @@ interface Props {
 }
 
 const { locale = 'pt-br' } = Astro.props;
+const maintenance = isMaintenanceMode();
 const t = landingCopy[locale];
 
 const jsonLd = JSON.stringify({
@@ -21,7 +24,9 @@ const jsonLd = JSON.stringify({
 });
 ---
 
-<!doctype html>
+{maintenance ? (
+  <MaintenanceScreen locale={locale} />
+) : (
 <html lang={t.htmlLang}>
   <head>
     <meta charset="UTF-8" />
@@ -2271,3 +2276,4 @@ const jsonLd = JSON.stringify({
     </script>
   </body>
 </html>
+)}

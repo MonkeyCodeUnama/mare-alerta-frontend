@@ -1,3 +1,4 @@
+import { isMaintenanceMode } from '../config/maintenance';
 import type {
   AlertaBairroRequest,
   AlertaRequest,
@@ -166,6 +167,7 @@ export function humanizeApiError(
 let refreshPromise: Promise<string | null> | null = null;
 
 async function tryRefreshToken(): Promise<string | null> {
+  if (isMaintenanceMode()) return null;
   const refreshToken = getRefreshToken();
   if (!refreshToken) return null;
 
@@ -202,6 +204,10 @@ interface RequestOptions extends RequestInit {
 }
 
 async function executeRequest<T>(path: string, options: RequestOptions = {}): Promise<T> {
+  if (isMaintenanceMode()) {
+    throw new ApiError(503, 'Sistema em manutenção. Requisições ao servidor estão desativadas.');
+  }
+
   const { skipAuth = false, retryOn401 = true, timeoutMs, headers, ...rest } = options;
   const mergedHeaders = new Headers(headers);
 

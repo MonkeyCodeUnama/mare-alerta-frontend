@@ -1,6 +1,10 @@
 ---
 import '../shared/styles/global.css';
 import '../shared/styles/water-pill.css';
+import MaintenanceScreen from '../shared/components/MaintenanceScreen.astro';
+import { isMaintenanceMode } from '../shared/config/maintenance';
+
+const maintenance = isMaintenanceMode();
 
 interface Props {
   title?: string;
@@ -42,7 +46,9 @@ const slides = [
 ] as const;
 ---
 
-<!doctype html>
+{maintenance ? (
+  <MaintenanceScreen />
+) : (
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -432,3 +438,4 @@ const slides = [
     </script>
   </body>
 </html>
+)}

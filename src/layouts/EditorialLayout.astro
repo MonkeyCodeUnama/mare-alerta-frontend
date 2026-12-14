@@ -2,6 +2,10 @@
 import { Icon } from 'astro-icon/components';
 import '../shared/styles/global.css';
 import '../shared/styles/system.css';
+import MaintenanceScreen from '../shared/components/MaintenanceScreen.astro';
+import { isMaintenanceMode } from '../shared/config/maintenance';
+
+const maintenance = isMaintenanceMode();
 
 interface Props {
   title?: string;
@@ -34,7 +38,9 @@ function isActiveRoute(href: string): boolean {
 }
 ---
 
-<!doctype html>
+{maintenance ? (
+  <MaintenanceScreen />
+) : (
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
@@ -574,3 +580,4 @@ function isActiveRoute(href: string): boolean {
     </script>
   </body>
 </html>
+)}
