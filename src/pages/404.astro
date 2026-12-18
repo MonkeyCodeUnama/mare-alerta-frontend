@@ -1,0 +1,106 @@
+---
+import { Icon } from 'astro-icon/components';
+import '../shared/styles/global.css';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Página não encontrada — Maré Alerta." />
+    <meta id="notfound-meta-theme-color" name="theme-color" content="#f4f6f9" />
+    <title>404 — Página não encontrada · Maré Alerta</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      (function () {
+        var getSystemDark = function () {
+          return Boolean(
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+          );
+        };
+        try {
+          var stored = localStorage.getItem('mare-alerta-theme');
+          var theme =
+            stored === 'dark' || stored === 'light'
+              ? stored
+              : getSystemDark()
+                ? 'dark'
+                : 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.getElementById('notfound-meta-theme-color');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#121820' : '#f4f6f9');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', getSystemDark() ? 'dark' : 'light');
+        }
+      })();
+    </script>
+    <style is:inline>
+      .notfound-dot-canvas {
+        background-color: var(--color-canvas);
+        background-image: radial-gradient(
+          color-mix(in oklab, var(--color-text-primary) 12%, transparent) 1.25px,
+          transparent 1.25px
+        );
+        background-size: 22px 22px;
+      }
+      :root[data-theme="dark"] .notfound-dot-canvas {
+        background-image: radial-gradient(
+          color-mix(in oklab, #ffffff 10%, transparent) 1.25px,
+          transparent 1.25px
+        );
+      }
+    </style>
+  </head>
+  <body class="notfound-dot-canvas min-h-dvh flex flex-col justify-between text-[var(--color-text-primary)] antialiased">
+    <header class="w-full max-w-[820px] mx-auto px-5 pt-6 sm:px-8 flex items-center justify-between">
+      <a
+        href="/"
+        class="font-brand-jp text-xs sm:text-[13px] font-semibold tracking-[0.08em] uppercase text-[var(--color-text-primary)] hover:opacity-80 transition-opacity"
+      >
+        MARÉ <span class="brand-alerta-flow">ALERTA</span>
+      </a>
+    </header>
+
+    <main class="w-full max-w-[560px] mx-auto px-5 py-10 sm:px-8">
+      <article class="rounded-2xl border border-[var(--color-border-editorial)] bg-[var(--color-surface)] p-6 sm:p-9 shadow-[0_18px_45px_-24px_rgba(8,22,44,0.22)] space-y-6">
+        <div class="flex items-center justify-between gap-3">
+          <span class="inline-flex items-center gap-2 rounded-full border border-[var(--color-border-editorial)] bg-[var(--color-surface-subtle)] px-3 py-1 font-mono-data text-xs font-medium text-[var(--color-text-secondary)]">
+            <Icon name="lucide:compass" class="w-3.5 h-3.5" />
+            <span>Erro 404</span>
+          </span>
+        </div>
+
+        <div class="space-y-3">
+          <h1 class="font-editorial text-3xl sm:text-[36px] leading-[1.15] tracking-tight font-medium text-[var(--color-text-primary)]">
+            Página não encontrada.
+          </h1>
+          <p class="text-[15px] leading-relaxed text-[var(--color-text-secondary)]">
+            O endereço acessado não existe ou foi movido. Volte para a página inicial ou acesse o painel do sistema.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="/"
+            class="inline-flex items-center gap-2 rounded-lg bg-[var(--color-brand-primary)] px-4 py-2.5 text-sm font-medium text-white hover:opacity-90 transition-opacity"
+          >
+            <Icon name="lucide:arrow-left" class="w-4 h-4" />
+            <span>Voltar ao início</span>
+          </a>
+          <a
+            href="/dashboard"
+            class="inline-flex items-center gap-2 rounded-lg border border-[var(--color-border-editorial)] bg-[var(--color-surface-subtle)] px-4 py-2.5 text-sm font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-surface)] transition-colors"
+          >
+            <span>Ir para o painel</span>
+          </a>
+        </div>
+      </article>
+    </main>
+
+    <footer class="w-full max-w-[820px] mx-auto px-5 pb-6 sm:px-8 text-xs text-[var(--color-text-muted)]">
+      Maré Alerta · Belém/PA
+    </footer>
+  </body>
+</html>
